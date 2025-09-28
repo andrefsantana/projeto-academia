@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1, minimum-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#f4f4f4">
+    <link rel="apple-touch-icon" href="assets/img/logo.png" sizes="150x150">
+    <title>Academia App</title>
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body onload="showPage('recados')">
+  <div id="recados" class="page">
+    <div class="recados-container">
+      <h2>Mural de Recados</h2>
+      <input type="text" id="nome" placeholder="Seu nome (opcional)">
+      <textarea id="mensagem" placeholder="Digite seu recado..." rows="4"></textarea>
+      <button onclick="enviarRecado()">Enviar Recado</button>
+      <div id="recados-list"></div>
+    </div>
+  </div>
+  <div id="qrcode" class="page">
+    <div class="qr-container">
+        <h2>Gerador de QR Code</h2>
+        <div class="qr-menu">
+            <button id="btn-gen" class="active" onclick="showQR('gen')">Gerador</button>
+            <button id="btn-read" onclick="showQR('read')">Leitor</button>
+        </div>
+
+        <div id="qr-gen" class="qr-section active">
+            <input type="text" id="qr-text" placeholder="Digite texto ou link">
+            <button onclick="gerarQR()">Gerar QR</button>
+            <button id="clear-btn">Limpar</button>
+            <div id="qr-output"></div>
+        </div>
+
+        <div id="qr-read" class="qr-section">
+            <input type="file" id="qr-file" accept="image/*">
+            <button onclick="lerQR()">Ler QR</button>
+            <button id="reset-reader-btn">Limpar</button>
+            <p id="qr-result"></p>
+        </div>
+    </div>
+  </div>
+  <div id="calc" class="page">
+    <div class="calc-container">
+      <h2>Calculadora IMC / TMB</h2>
+      <form id="calc-form">
+        <select id="sexo">
+          <option value="masculino">Masculino</option>
+          <option value="feminino">Feminino</option>
+        </select>
+        <input type="number" id="peso" placeholder="Peso (kg)" required>
+        <input type="number" id="altura" placeholder="Altura (cm)" required>
+        <input type="number" id="idade" placeholder="Idade" required>
+        <button type="submit">Calcular</button>
+        <button type="button" onclick="document.getElementById('calc-form').reset();document.getElementById('resultado').innerHTML='';">Limpar</button>
+      </form>
+      <div id="resultado"></div>
+      </br>
+        <p class="smaller"><strong>Os cálculos são realizados da seguinte forma:</strong></p>
+        <p class="smaller">Para calcular a <strong>Taxa Metabólica Basal (TMB):</strong></p>
+        <p class="smaller">&#8226; Homens: 66 + (13,7 * peso em kg) + (5 * altura em cm) - (6,8 * idade em anos).</p>
+        <p class="smaller">&#8226; Mulheres: 655 + (9,6 * peso em kg) + (1,8 * altura em cm) - (4,7 * idade em anos).</p>
+        </br>
+        <p class="smaller">Para calcular o <strong>Índice de Massa Corporal (IMC):</strong></p>
+        <p class="smaller">&#8226; IMC = peso em kg / (altura em metros * altura em metros).</p>
+    </div>
+  </div>
+  <div class="navbar-bottom">
+    <div id="menu-recados" onclick="showPage('recados')" class="active">
+      <img src="assets/img/recico.png"><span>Recados</span>
+    </div>
+    <div id="menu-qrcode" onclick="showPage('qrcode')">
+      <img src="assets/img/qrico.png"><span>QR Code</span>
+    </div>
+    <div id="menu-calc" onclick="showPage('calc')">
+      <img src="assets/img/calcico.png"><span>Calculadora</span>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
